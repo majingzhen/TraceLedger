@@ -1,0 +1,126 @@
+ruleset_version: "1.3.0"
+# 档位策略矩阵：business / custom 两类没有内置规则，按 profile 开关（仅 annotation 启用）。
+profiles:
+  annotation:
+    business: true
+    custom: true
+  internal:
+    business: false
+    custom: false
+categories:
+  - id: pii
+    name: PII
+    description: 中国大陆手机号、邮箱、18 位身份证、银行卡号
+    examples: ["[PHONE_1]", "[EMAIL_1]", "[ID_1]", "[BANK_1]"]
+  - id: credential
+    name: 凭证
+    description: sk- 密钥、AKIA 云密钥、Bearer token、PEM 私钥块、.env 赋值
+    examples: ["[SECRET_n]", "整段屏蔽"]
+  - id: path_identity
+    name: 路径身份
+    description: macOS / Linux / Windows 用户目录段，~ 展开后的用户段
+    examples: ["[USER_HOME]", "/home/user"]
+  - id: network
+    name: 网络
+    description: IPv4（内网 / 公网分策略）、URL 中的 token 与 query 参数
+    examples: ["[IP_n]", "query 剥离"]
+  - id: business
+    name: 业务敏感词
+    description: 客户名、项目代号、工号等，由上方业务词表驱动
+    examples: ["[BIZ_n]", "[CLIENT_n]", "[EMP_n]"]
+  - id: custom
+    name: 自定义
+    description: 用户自定义正则与关键词，随词表一起计算哈希
+    examples: ["自定义模板"]
+rules:
+  - id: pii.phone_cn
+    category: pii
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: '1[3-9][0-9]{9}'
+    placeholder_type: PHONE
+    description: 中国大陆手机号（11 位）
+  - id: pii.email
+    category: pii
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
+    placeholder_type: EMAIL
+    description: 电子邮箱地址
+  - id: pii.id_card_cn
+    category: pii
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: '[1-9][0-9]{5}(?:19|20)[0-9]{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12][0-9]|3[01])[0-9]{3}[0-9Xx]'
+    placeholder_type: ID
+    description: 中国大陆 18 位居民身份证号（含 GB 11643 校验）
+  - id: pii.bank_card
+    category: pii
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: '[0-9]{16,19}'
+    placeholder_type: BANK
+    description: 16–19 位银行卡号（含 Luhn 校验）
+  - id: cred.sk_key
+    category: credential
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: 'sk-[A-Za-z0-9_-]{16,}'
+    placeholder_type: SECRET
+    description: sk- 前缀 API 密钥
+  - id: cred.aws_akia
+    category: credential
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: 'AKIA[0-9A-Z]{16}'
+    placeholder_type: SECRET
+    description: AWS Access Key ID
+  - id: cred.bearer
+    category: credential
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: '(?i)bearer\s+[A-Za-z0-9._~+/=-]{8,}'
+    placeholder_type: SECRET
+    description: HTTP Bearer token（仅替换 token 本体）
+  - id: cred.pem_private_key
+    category: credential
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: '-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----[\s\S]*?-----END [A-Z0-9 ]*PRIVATE KEY-----'
+    placeholder_type: SECRET
+    description: PEM 私钥块（整段屏蔽）
+  - id: cred.env_assignment
+    category: credential
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: '^[ \t]*[A-Za-z_][A-Za-z0-9_]*[ \t]*=[ \t]*'
+    placeholder_type: SECRET
+    description: 环境变量敏感键赋值（仅替换 = 后的值）
+  - id: path.home_dir
+    category: path_identity
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: '(?:/Users/|/home/|[A-Za-z]:[\\/]Users[\\/])'
+    placeholder_type: USER_HOME
+    description: 用户家目录用户名段（保留前缀与分隔符方向）
+  - id: net.public_ipv4
+    category: network
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: '(?:[0-9]{1,3}\.){3}[0-9]{1,3}'
+    placeholder_type: IP
+    description: 公网 IPv4 地址（排除私网、回环、链路本地与 0.0.0.0）
+  - id: net.private_ipv4
+    category: network
+    enabled: true
+    profiles: [annotation]
+    pattern: '(?:[0-9]{1,3}\.){3}[0-9]{1,3}'
+    placeholder_type: IP
+    description: 私网 / 链路本地 IPv4 地址（仅 annotation 启用）
+  - id: net.url_sensitive_parts
+    category: network
+    enabled: true
+    profiles: [annotation, internal]
+    pattern: 'https?://[^\s"''<>]+'
+    placeholder_type: NONE
+    description: URL 中的 userinfo / query / fragment 剥离（不分配占位符）

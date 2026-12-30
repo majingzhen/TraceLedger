@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/tl-ir",
+    "crates/tl-redact",
+    "crates/tl-pack",
+    "crates/tl-adapter-dsh",
+    "crates/tl-adapter-workbuddy",
+    "crates/tl-adapter-agents",
+    "crates/tl-app",
+    "crates/tl-model",
+    "src-tauri",
+]
+
+[workspace.package]
+license = "MIT"

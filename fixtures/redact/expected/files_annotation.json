@@ -1,0 +1,148 @@
+[
+  {
+    "source_path": "src/星海银行/adapter.ts",
+    "role": "output",
+    "action": "written",
+    "artifact_rel_path": "src/星海银行/adapter.ts",
+    "content": "// [CLIENT_1] 适配层（合成样例）\nexport function buildAuthHeader(phone: string) {\n  // 联调联系人：[PHONE_1] / [EMAIL_1]\n  return { phone, client: \"[CLIENT_1]\", project: \"[BIZ_1]\" };\n}\n",
+    "written_size": 200,
+    "sha256": "abb778d64ac096eae1916938d82425e67cf9b1b05ac4d53a81c6ac44e75b459a",
+    "source_sha256": "3acae81f6f5a03fa0928b601b40221e828dc6fdfd8fcf06dd131060d15ccf506",
+    "hits_count": 5,
+    "reason": null,
+    "hits": [
+      {
+        "category": "business",
+        "rule_id": "business.exact",
+        "placeholder": "[CLIENT_1]",
+        "count": 2,
+        "excerpt": "// [CLIENT_1] 适配层（合成样例）\ne"
+      },
+      {
+        "category": "pii",
+        "rule_id": "pii.phone_cn",
+        "placeholder": "[PHONE_1]",
+        "count": 1,
+        "excerpt": "\n  // 联调联系人：[PHONE_1] / [EMAIL_1]"
+      },
+      {
+        "category": "pii",
+        "rule_id": "pii.email",
+        "placeholder": "[EMAIL_1]",
+        "count": 1,
+        "excerpt": "[PHONE_1] / [EMAIL_1]\n  return { "
+      },
+      {
+        "category": "business",
+        "rule_id": "business.exact",
+        "placeholder": "[BIZ_1]",
+        "count": 1,
+        "excerpt": ", project: \"[BIZ_1]\" };\n}\n"
+      }
+    ]
+  },
+  {
+    "source_path": "docs/notes.md",
+    "role": "output",
+    "action": "written",
+    "artifact_rel_path": "docs/notes.md",
+    "content": "# 排障记录（合成样例）\n\n- 入口：https://api.example.com/v1\n- 内网出口：[IP_1]，公网 DNS：[IP_2]\n- 路径：/Users/[USER_HOME]/proj/[CLIENT_1]/config.yaml 与 C:\\Users\\[USER_HOME]\\proj\\[BIZ_2]；工号 [EMP_1]，计划 [BIZ_3]\n- 禁用词 workmind-internal 保留；自定义编号 CUST-7788 保留\n",
+    "written_size": 320,
+    "sha256": "461454cda0e2ddc48dc39940be272cdab8300cb62ea11bb82de43ad388c0a2df",
+    "source_sha256": "e8dfe1563e15af73b09d7d6fa559df3d4da6ac5e715bbf7ff22cb120e41e055c",
+    "hits_count": 9,
+    "reason": null,
+    "hits": [
+      {
+        "category": "network",
+        "rule_id": "net.url_sensitive_parts",
+        "placeholder": "",
+        "count": 1,
+        "excerpt": "合成样例）\n\n- 入口：https://api.exam\n- 内网出口："
+      },
+      {
+        "category": "network",
+        "rule_id": "net.private_ipv4",
+        "placeholder": "[IP_1]",
+        "count": 1,
+        "excerpt": "m/v1\n- 内网出口：[IP_1]，公网 DNS："
+      },
+      {
+        "category": "network",
+        "rule_id": "net.public_ipv4",
+        "placeholder": "[IP_2]",
+        "count": 1,
+        "excerpt": "，公网 DNS：[IP_2]\n- 路径：/Users"
+      },
+      {
+        "category": "path_identity",
+        "rule_id": "path.home_dir",
+        "placeholder": "[USER_HOME]",
+        "count": 2,
+        "excerpt": "- 路径：/Users/[USER_HOME]/proj/"
+      },
+      {
+        "category": "business",
+        "rule_id": "business.exact",
+        "placeholder": "[CLIENT_1]",
+        "count": 1,
+        "excerpt": "/proj/[CLIENT_1]/config.yaml"
+      },
+      {
+        "category": "business",
+        "rule_id": "business.exact",
+        "placeholder": "[BIZ_2]",
+        "count": 1,
+        "excerpt": "\\proj\\[BIZ_2]；工号 [EMP_1]，"
+      },
+      {
+        "category": "business",
+        "rule_id": "business.regex",
+        "placeholder": "[EMP_1]",
+        "count": 1,
+        "excerpt": "\\[BIZ_2]；工号 [EMP_1]，计划 [BIZ_3]\n"
+      },
+      {
+        "category": "business",
+        "rule_id": "business.exact",
+        "placeholder": "[BIZ_3]",
+        "count": 1,
+        "excerpt": " [EMP_1]，计划 [BIZ_3]\n- 禁用词 workm"
+      }
+    ]
+  },
+  {
+    "source_path": "config/.env",
+    "role": "output",
+    "action": "marker",
+    "artifact_rel_path": "config/.env",
+    "content": "[REDACTED_SECRET_FILE]\n",
+    "written_size": 23,
+    "sha256": "7b4815dbc0525cdc1ab6fa9f207c6df02cddf4b46cf55537a6f3c9d7f7fb21ec",
+    "source_sha256": "22e03abbcfb02e65c1d26378b0173184a5e07673f984e55172a3f99b352d2d75",
+    "hits_count": 1,
+    "reason": null,
+    "hits": [
+      {
+        "category": "credential",
+        "rule_id": "file.secret_file",
+        "placeholder": "[REDACTED_SECRET_FILE]",
+        "count": 1,
+        "excerpt": "[REDACTED_SECRET_FILE]"
+      }
+    ]
+  },
+  {
+    "source_path": "assets/logo.png",
+    "role": "output",
+    "action": "metadata_only",
+    "artifact_rel_path": null,
+    "content": null,
+    "written_size": null,
+    "sha256": "3e1a91bdc329f98078f90e97c4a9816bc001e762e76a38de0e7ecd89c47aafb5",
+    "source_sha256": "3e1a91bdc329f98078f90e97c4a9816bc001e762e76a38de0e7ecd89c47aafb5",
+    "hits_count": 0,
+    "reason": null,
+    "hits": []
+  }
+]

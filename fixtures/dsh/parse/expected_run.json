@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "dsh:ws-parse/sess-001/plain.jsonl",
+  "harness": "dsh",
+  "adapter_id": "dsh",
+  "adapter_version": "1.1.0",
+  "model": "deepseek-v3.2",
+  "started_at": "2026-12-24T06:00:00Z",
+  "ended_at": "2026-12-24T06:30:00Z",
+  "cwd": "/Users/alex/proj/traceledger",
+  "source": {
+    "path": "__SOURCE_PATH__",
+    "adapter_version": "1.1.0",
+    "status": "parsed"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "kind": "user",
+      "ts": "2026-12-24T06:00:01Z",
+      "text": "帮我检查登录页\n重点看手机号 13812345678",
+      "extensions": {}
+    },
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "ts": "2026-12-24T06:00:05Z",
+      "text": "先读取相关文件",
+      "extensions": {}
+    },
+    {
+      "index": 2,
+      "kind": "reasoning",
+      "ts": "2026-12-24T06:00:08Z",
+      "text": "再核对 token 逻辑",
+      "extensions": {}
+    },
+    {
+      "index": 3,
+      "kind": "tool_call",
+      "ts": "2026-12-24T06:00:09Z",
+      "tool_call_id": "call_001",
+      "tool_name": "read_file",
+      "args": {
+        "file_path": "/Users/alex/proj/traceledger/src/login.ts"
+      },
+      "extensions": {}
+    },
+    {
+      "index": 4,
+      "kind": "tool_result",
+      "ts": "2026-12-24T06:00:10Z",
+      "tool_call_id": "call_001",
+      "tool_name": "read_file",
+      "result": "export const login = true;",
+      "is_error": false,
+      "duration_ms": 120,
+      "extensions": {}
+    },
+    {
+      "index": 5,
+      "kind": "tool_result",
+      "ts": "2026-12-24T06:00:11Z",
+      "tool_call_id": "call_missing",
+      "tool_name": "bash",
+      "result": "boom",
+      "is_error": true,
+      "extensions": {}
+    },
+    {
+      "index": 6,
+      "kind": "system",
+      "ts": "2026-12-24T06:00:12Z",
+      "text": "system prompt",
+      "extensions": {}
+    },
+    {
+      "index": 7,
+      "kind": "unknown",
+      "ts": "2026-12-24T06:00:13Z",
+      "raw_type": "telemetry",
+      "extensions": {
+        "raw": {
+          "type": "telemetry",
+          "foo": 1,
+          "ts": "2026-12-24T06:00:13Z"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "kind": "tool_call",
+      "ts": "2026-12-24T06:00:14Z",
+      "tool_call_id": "call_002",
+      "tool_name": "bash",
+      "args": "not-json",
+      "extensions": {}
+    }
+  ],
+  "files": [],
+  "extensions": {}
+}

@@ -1,0 +1,25 @@
+entries:
+  - type: exact
+    content: 星海银行
+    label: CLIENT
+    enabled: true
+  - type: exact
+    content: Project Aurora
+    label: PROJECT
+    enabled: true
+  - type: exact
+    content: 灵图内部
+    label: INTERNAL
+    enabled: true
+  - type: regex
+    content: 'EMP-[0-9]{5}'
+    label: EMP_ID
+    enabled: true
+  - type: regex
+    content: '(?i)workmind-internal'
+    label: PROJECT
+    enabled: false
+  - type: exact
+    content: 青禾计划
+    label: PROJECT
+    enabled: true

@@ -1,0 +1,105 @@
+/* ============================================================
+   TraceLedger Design Tokens · v1.0
+   现代苹果科技风：通透材质、克制的蓝、连续圆角、柔和投影
+   用法：在根节点声明 data-theme="light" | "dark"，其余样式只引用变量
+   ============================================================ */
+:root{
+  /* ---- Typography ---- */
+  --font-sans:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,
+              "Segoe UI Variable Display","Segoe UI","PingFang SC","HarmonyOS Sans SC",
+              "Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;
+  --font-mono:"SF Mono","JetBrains Mono","Cascadia Code","Roboto Mono",Consolas,monospace;
+
+  /* ---- Surfaces · Light ---- */
+  --desk:#e6ebf5;                       /* 桌面壁纸底色（窗外） */
+  --bg-window:#f5f5f7;                  /* 应用内容底色 */
+  --bg-sidebar:rgba(255,255,255,.60);   /* 侧栏毛玻璃 */
+  --bg-card:#ffffff;                    /* 卡片 */
+  --bg-card-2:#fafafc;                  /* 次级卡片 / 卡片页脚 */
+  --bg-code:#f5f5f8;                    /* 代码块 / diff 底 */
+  --bg-fill:rgba(118,118,128,.12);      /* 分段控件 / 开关轨道 */
+  --bg-fill-2:rgba(118,118,128,.08);    /* 弱填充 / 信息块 */
+  --bg-hover:rgba(0,0,0,.032);          /* 行悬停 */
+
+  /* ---- Text ---- */
+  --ink:#1d1d1f;                        /* 主文字 */
+  --ink-2:#6e6e73;                      /* 次文字 */
+  --ink-3:#a1a1a6;                      /* 辅助 / 占位 */
+  --line:rgba(60,60,67,.10);            /* 分隔线 */
+  --line-strong:rgba(60,60,67,.17);     /* 控件描边 */
+
+  /* ---- Brand & Semantics ---- */
+  --accent:#0071e3;                     /* 主操作蓝 */
+  --accent-hover:#0077ed;
+  --accent-soft:rgba(0,113,227,.09);    /* 选中态填充 */
+  --accent-ring:rgba(0,113,227,.28);    /* 焦点环 */
+  --grad-accent:linear-gradient(135deg,#0a84ff 0%,#3a6dff 46%,#6a5cff 100%);
+  --green:#34c759;   --green-ink:#1d8a3f;   --green-soft:rgba(52,199,89,.13);
+  --orange:#ff9f0a;  --orange-ink:#b05400;  --orange-soft:rgba(255,159,10,.15);
+  --red:#ff3b30;     --red-ink:#d70015;     --red-soft:rgba(255,59,48,.10);
+  --violet:#5e5ce6;  --violet-soft:rgba(94,92,230,.11);
+  --teal:#14a89a;    --teal-soft:rgba(20,168,154,.12);
+
+  /* ---- Radius ---- */
+  --r-window:24px;  /* 窗口 */
+  --r-xl:22px;      /* 主视觉卡片 */
+  --r-lg:18px;      /* 内容卡片 */
+  --r-md:14px;      /* 块级容器 */
+  --r-sm:10px;      /* 输入框 / 小按钮 */
+  --r-xs:8px;       /* 徽标 / 图标底 */
+
+  /* ---- Elevation ---- */
+  --shadow-window:0 0 0 .5px rgba(0,0,0,.07),0 2px 6px rgba(0,0,0,.05),
+                  0 26px 60px -14px rgba(22,32,64,.30),0 60px 130px -30px rgba(22,32,64,.28);
+  --shadow-card:0 0 0 .5px rgba(0,0,0,.035),0 1px 2px rgba(0,0,0,.03),0 10px 28px -16px rgba(0,0,0,.14);
+  --shadow-card-hover:0 0 0 .5px rgba(0,0,0,.04),0 2px 4px rgba(0,0,0,.04),0 18px 40px -18px rgba(0,0,0,.20);
+  --shadow-float:0 12px 36px -6px rgba(0,0,0,.24),0 2px 8px rgba(0,0,0,.10);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.05);
+
+  /* ---- Motion ---- */
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --ease-spring:cubic-bezier(.3,1.35,.55,1);
+  --dur-fast:150ms;
+  --dur-base:220ms;
+  --dur-view:340ms;
+
+  /* ---- Layout ---- */
+  --sidebar-w:224px;
+  --sidebar-w-compact:66px;
+  --content-px:34px;
+  --content-py:28px;
+}
+
+[data-theme="dark"]{
+  --desk:#0b0d14;
+  --bg-window:#161618;
+  --bg-sidebar:rgba(28,28,31,.62);
+  --bg-card:#1f1f22;
+  --bg-card-2:#242428;
+  --bg-code:#161619;
+  --bg-fill:rgba(120,120,128,.28);
+  --bg-fill-2:rgba(120,120,128,.17);
+  --bg-hover:rgba(255,255,255,.05);
+
+  --ink:#f5f5f7;
+  --ink-2:#a1a1a6;
+  --ink-3:#6e6e73;
+  --line:rgba(255,255,255,.085);
+  --line-strong:rgba(255,255,255,.16);
+
+  --accent:#0a84ff;
+  --accent-hover:#2b96ff;
+  --accent-soft:rgba(10,132,255,.17);
+  --accent-ring:rgba(10,132,255,.42);
+  --green-ink:#4cd964;   --green-soft:rgba(52,199,89,.17);
+  --orange-ink:#ffb340;  --orange-soft:rgba(255,159,10,.17);
+  --red-ink:#ff6b61;     --red-soft:rgba(255,69,58,.17);
+  --violet:#9d9bff;      --violet-soft:rgba(122,120,255,.18);
+  --teal:#5fd0e3;        --teal-soft:rgba(48,176,199,.18);
+
+  --shadow-window:0 0 0 .5px rgba(255,255,255,.10),0 2px 6px rgba(0,0,0,.4),0 30px 70px -14px rgba(0,0,0,.6);
+  --shadow-card:0 0 0 .5px rgba(255,255,255,.055),0 10px 28px -16px rgba(0,0,0,.6);
+  --shadow-card-hover:0 0 0 .5px rgba(255,255,255,.09),0 18px 40px -18px rgba(0,0,0,.7);
+  --shadow-float:0 14px 40px -6px rgba(0,0,0,.6),0 0 0 .5px rgba(255,255,255,.1);
+  --shadow-sm:0 1px 3px rgba(0,0,0,.4),0 0 0 .5px rgba(255,255,255,.08);
+}

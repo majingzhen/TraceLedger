@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "ruleset_version": "1.3.0",
+  "lexicon_hash": "2d43ab44b9de9f3e2436492a81158d615bf1c8a1ea00d369075c7efba235fbf9",
+  "profile": "annotation",
+  "generated_at": "2026-12-25T10:00:00Z",
+  "summary": {
+    "total_hits": 49,
+    "categories": {
+      "pii": 8,
+      "credential": 6,
+      "path_identity": 10,
+      "network": 9,
+      "business": 16,
+      "custom": 0
+    }
+  },
+  "samples": [
+    {
+      "category": "pii",
+      "rule_id": "pii.bank_card",
+      "placeholder": "[BANK_1]",
+      "count": 1,
+      "excerpt": " [ID_1]、测试卡 [BANK_1]；另有一个校验位非法的卡"
+    },
+    {
+      "category": "pii",
+      "rule_id": "pii.email",
+      "placeholder": "[EMAIL_1]",
+      "count": 1,
+      "excerpt": "页加个埋点，结果同步给 [EMAIL_1]，联调手机 "
+    },
+    {
+      "category": "pii",
+      "rule_id": "pii.email",
+      "placeholder": "[EMAIL_2]",
+      "count": 1,
+      "excerpt": "items 结束；邮箱 [EMAIL_2]。"
+    },
+    {
+      "category": "pii",
+      "rule_id": "pii.id_card_cn",
+      "placeholder": "[ID_1]",
+      "count": 1,
+      "excerpt": "先核对测试数据：身份证 [ID_1]、测试卡 "
+    },
+    {
+      "category": "pii",
+      "rule_id": "pii.phone_cn",
+      "placeholder": "[PHONE_1]",
+      "count": 3,
+      "excerpt": "，联调手机 [PHONE_1]"
+    },
+    {
+      "category": "pii",
+      "rule_id": "pii.phone_cn",
+      "placeholder": "[PHONE_2]",
+      "count": 1,
+      "excerpt": "\n+token [PHONE_2]\n"
+    },
+    {
+      "category": "credential",
+      "rule_id": "cred.aws_akia",
+      "placeholder": "[SECRET_5]",
+      "count": 1,
+      "excerpt": "\n[SECRET_4]\n[SECRET_5]\nkey "
+    },
+    {
+      "category": "credential",
+      "rule_id": "cred.bearer",
+      "placeholder": "[SECRET_1]",
+      "count": 1,
+      "excerpt": "ion: Bearer [SECRET_1]' 'https://a"
+    },
+    {
+      "category": "credential",
+      "rule_id": "cred.env_assignment",
+      "placeholder": "[SECRET_3]",
+      "count": 1,
+      "excerpt": "DB_PASSWORD=[SECRET_3]\nAPP_NAME=de"
+    },
+    {
+      "category": "credential",
+      "rule_id": "cred.pem_private_key",
+      "placeholder": "[SECRET_4]",
+      "count": 1,
+      "excerpt": "P_NAME=demo\n[SECRET_4]\n[SECRET_5]\n"
+    },
+    {
+      "category": "credential",
+      "rule_id": "cred.sk_key",
+      "placeholder": "[SECRET_2]",
+      "count": 1,
+      "excerpt": "API_KEY=[SECRET_2]\nDB_PASSWORD"
+    },
+    {
+      "category": "credential",
+      "rule_id": "cred.sk_key",
+      "placeholder": "[SECRET_6]",
+      "count": 1,
+      "excerpt": "\nkey [SECRET_6]\n"
+    },
+    {
+      "category": "path_identity",
+      "rule_id": "path.home_dir",
+      "placeholder": "[USER_HOME]",
+      "count": 10,
+      "excerpt": "C:\\Users\\[USER_HOME]\\proj\\"
+    },
+    {
+      "category": "network",
+      "rule_id": "net.private_ipv4",
+      "placeholder": "[IP_3]",
+      "count": 2,
+      "excerpt": "[IP_3]"
+    },
+    {
+      "category": "network",
+      "rule_id": "net.private_ipv4",
+      "placeholder": "[IP_4]",
+      "count": 1,
+      "excerpt": "[IP_4]"
+    },
+    {
+      "category": "network",
+      "rule_id": "net.private_ipv4",
+      "placeholder": "[IP_5]",
+      "count": 1,
+      "excerpt": "域网 [IP_3] 与 [IP_5]，公网 [IP_1]，U"
+    },
+    {
+      "category": "network",
+      "rule_id": "net.public_ipv4",
+      "placeholder": "[IP_1]",
+      "count": 2,
+      "excerpt": "[IP_1]"
+    },
+    {
+      "category": "network",
+      "rule_id": "net.public_ipv4",
+      "placeholder": "[IP_2]",
+      "count": 1,
+      "excerpt": "[IP_2]:8080"
+    },
+    {
+      "category": "network",
+      "rule_id": "net.url_sensitive_parts",
+      "placeholder": "",
+      "count": 2,
+      "excerpt": "' 'https://api.exam'"
+    },
+    {
+      "category": "business",
+      "rule_id": "business.exact",
+      "placeholder": "[BIZ_1]",
+      "count": 1,
+      "excerpt": "已确认 [BIZ_1] 的接入；内部代号 "
+    },
+    {
+      "category": "business",
+      "rule_id": "business.exact",
+      "placeholder": "[BIZ_2]",
+      "count": 1,
+      "excerpt": " 的接入；内部代号 [BIZ_2]，对接人工号 "
+    },
+    {
+      "category": "business",
+      "rule_id": "business.exact",
+      "placeholder": "[BIZ_3]",
+      "count": 1,
+      "excerpt": "tem prompt: [BIZ_3] 数据仅用于合成测试；a"
+    },
+    {
+      "category": "business",
+      "rule_id": "business.exact",
+      "placeholder": "[CLIENT_1]",
+      "count": 12,
+      "excerpt": "\\proj\\[CLIENT_1]"
+    },
+    {
+      "category": "business",
+      "rule_id": "business.regex",
+      "placeholder": "[EMP_1]",
+      "count": 1,
+      "excerpt": "，对接人工号 [EMP_1]；禁用词 workmin"
+    }
+  ],
+  "heuristics": [
+    {
+      "kind": "long_base64",
+      "location": "steps[5].text",
+      "length": 132
+    },
+    {
+      "kind": "suspected_secret",
+      "location": "steps[5].text",
+      "length": 13
+    }
+  ],
+  "rescan": {
+    "status": "pending",
+    "hits": {}
+  }
+}

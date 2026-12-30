@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "id": "workbuddy:projects/C-Users-alex-DemoProject/0f6c2a10-0000-4000-8000-0000000000a1.jsonl",
+  "harness": "workbuddy",
+  "adapter_id": "workbuddy",
+  "adapter_version": "1.2.1",
+  "model": "synthetic-model-v1",
+  "started_at": "2026-12-20T08:00:00Z",
+  "ended_at": "2026-12-20T08:00:15Z",
+  "cwd": "C:\\Users\\alex\\DemoProject",
+  "source": {
+    "path": "__SOURCE_PATH__",
+    "adapter_version": "1.2.1",
+    "status": "parsed"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "kind": "user",
+      "ts": "2026-12-20T08:00:01Z",
+      "text": "合成会话 A：请阅读 notes.md 并整理要点。",
+      "extensions": {}
+    },
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "ts": "2026-12-20T08:00:03Z",
+      "text": "合成思考：先读取示例文件，再整理输出。",
+      "extensions": {}
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "ts": "2026-12-20T08:00:05Z",
+      "tool_call_id": "call_read_1",
+      "tool_name": "Read",
+      "args": {
+        "file_path": "notes.md"
+      },
+      "extensions": {}
+    },
+    {
+      "index": 3,
+      "kind": "tool_result",
+      "ts": "2026-12-20T08:00:06Z",
+      "tool_call_id": "call_read_1",
+      "tool_name": "Read",
+      "result": "# 合成笔记\n联系人：13800138000",
+      "is_error": false,
+      "extensions": {}
+    },
+    {
+      "index": 4,
+      "kind": "reasoning",
+      "ts": "2026-12-20T08:00:08Z",
+      "text": "合成思考：文件里有一个手机号，写入时需要脱敏。",
+      "extensions": {}
+    },
+    {
+      "index": 5,
+      "kind": "tool_call",
+      "ts": "2026-12-20T08:00:09Z",
+      "tool_call_id": "call_bash_1",
+      "tool_name": "Bash",
+      "args": "echo synthetic-raw-arguments",
+      "extensions": {}
+    },
+    {
+      "index": 6,
+      "kind": "tool_result",
+      "ts": "2026-12-20T08:00:10Z",
+      "tool_call_id": "call_bash_1",
+      "tool_name": "Bash",
+      "result": "合成错误输出：示例命令被中断",
+      "is_error": true,
+      "extensions": {}
+    },
+    {
+      "index": 7,
+      "kind": "assistant",
+      "ts": "2026-12-20T08:00:12Z",
+      "text": "已根据 notes.md 整理完成。",
+      "extensions": {}
+    },
+    {
+      "index": 8,
+      "kind": "system",
+      "ts": "2026-12-20T08:00:13Z",
+      "text": "合成系统提示：仅用于夹具。",
+      "extensions": {}
+    },
+    {
+      "index": 9,
+      "kind": "unknown",
+      "ts": "2026-12-20T08:00:14Z",
+      "raw_type": "telemetry",
+      "extensions": {
+        "raw": {
+          "type": "telemetry",
+          "timestamp": 1797753614000,
+          "foo": 1
+        }
+      }
+    }
+  ],
+  "files": [],
+  "extensions": {}
+}

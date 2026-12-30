@@ -1,0 +1,10 @@
+{"type": "session_meta", "cwd": "/Users/alex/proj/traceledger", "model": "deepseek-v3.2", "started_at": "2026-12-24T06:00:00Z", "ended_at": "2026-12-24T06:30:00Z"}
+{"type": "message", "role": "user", "ts": "2026-12-24T06:00:01Z", "content": [{"type": "text", "text": "帮我检查登录页"}, {"type": "text", "text": "重点看手机号 13812345678"}]}
+{"type": "reasoning", "timestamp": "2026-12-24T06:00:05Z", "text": "先读取相关文件"}
+{"type": "thinking", "time": 1798092008000, "content": "再核对 token 逻辑"}
+{"type": "tool_call", "id": "call_001", "name": "read_file", "ts": "2026-12-24T06:00:09Z", "arguments": "{\"file_path\": \"/Users/alex/proj/traceledger/src/login.ts\"}"}
+{"type": "tool_result", "call_id": "call_001", "name": "read_file", "ts": "2026-12-24T06:00:10Z", "content": "export const login = true;", "duration_ms": 120}
+{"type": "tool_result", "call_id": "call_missing", "name": "bash", "ts": "2026-12-24T06:00:11Z", "output": "boom", "error": "exit 1"}
+{"type": "system", "ts": "2026-12-24T06:00:12Z", "text": "system prompt"}
+{"type": "telemetry", "foo": 1, "ts": "2026-12-24T06:00:13Z"}
+{"type": "tool_call", "id": "call_002", "name": "bash", "ts": "2026-12-24T06:00:14Z", "arguments": "not-json"}

@@ -1,0 +1,130 @@
+{
+  "schema_version": 1,
+  "id": "run_synthetic_001",
+  "harness": "dsh",
+  "adapter_id": "dsh",
+  "adapter_version": "0.1.0",
+  "model": "deepseek-v3.2",
+  "started_at": "2026-12-24T06:00:00Z",
+  "ended_at": "2026-12-24T06:30:00Z",
+  "cwd": "C:\\Users\\[USER_HOME]\\proj\\星海银行",
+  "source": {
+    "path": "/Users/[USER_HOME]/.dsh/sessions/run-001.jsonl",
+    "adapter_version": "0.1.0",
+    "status": "parsed"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "kind": "user",
+      "ts": "2026-12-24T06:00:01Z",
+      "text": "帮 星海银行APP 登录页加个埋点，结果同步给 [EMAIL_1]，联调手机 [PHONE_1]",
+      "extensions": {}
+    },
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "ts": "2026-12-24T06:00:05Z",
+      "text": "先核对测试数据：身份证 [ID_1]、测试卡 [BANK_1]；另有一个校验位非法的卡号 4111111111111112 不应被替换。",
+      "extensions": {}
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "ts": "2026-12-24T06:00:08Z",
+      "tool_call_id": "call_001",
+      "tool_name": "bash",
+      "args": {
+        "command": "curl -s -H 'Authorization: Bearer [SECRET_1]' 'https://api.example.com/v1'"
+      },
+      "extensions": {}
+    },
+    {
+      "index": 3,
+      "kind": "tool_result",
+      "ts": "2026-12-24T06:00:09Z",
+      "tool_call_id": "call_001",
+      "tool_name": "bash",
+      "result": {
+        "stdout": "API_KEY=[SECRET_2]\nDB_PASSWORD=[SECRET_3]\nAPP_NAME=demo\n[SECRET_4]\n[SECRET_5]\nkey [SECRET_6]\n",
+        "stderr": "warn: 路径 /Users/[USER_HOME]/proj 与 /home/[USER_HOME]/work 与 C:\\Users\\[USER_HOME]\\proj 与 C:/Users/[USER_HOME]/other 均需脱敏",
+        "cwd": "C:\\Users\\[USER_HOME]\\proj\\星海银行\\a.java",
+        "hosts": [
+          "[IP_1]",
+          "[IP_2]:8080",
+          "192.168.1.10",
+          "10.0.0.5",
+          "127.0.0.1",
+          "0.0.0.0",
+          "v1.2.3.4"
+        ],
+        "env": {
+          "path": "/Users/[USER_HOME]/星海银行/secret.txt",
+          "workspace": "C:\\Users\\[USER_HOME]\\proj\\星海银行"
+        },
+        "exit_code": 0
+      },
+      "is_error": false,
+      "duration_ms": 87,
+      "extensions": {}
+    },
+    {
+      "index": 4,
+      "kind": "assistant",
+      "ts": "2026-12-24T06:00:15Z",
+      "text": "已确认 project aurora 的接入；内部代号 灵图内部，对接人工号 EMP-12345；禁用词 workmind-internal 与自定义编号 CUST-7788 仅作样例；版本 v1.2.3.4 不是 IP；星海银行上海分行 只按词表命中片段。",
+      "extensions": {}
+    },
+    {
+      "index": 5,
+      "kind": "system",
+      "ts": "2026-12-24T06:00:16Z",
+      "text": "system prompt: 青禾计划 数据仅用于合成测试；api_key: longenough123 仅作疑似密钥启发项；基线样本 QUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJDQUJD 结束。",
+      "extensions": {}
+    },
+    {
+      "index": 6,
+      "kind": "unknown",
+      "ts": "2026-12-24T06:00:17Z",
+      "text": "局域网 192.168.1.10 与 172.16.0.9，公网 [IP_1]，URL https://api.example.com/v2/items 结束；邮箱 [EMAIL_2]。",
+      "raw_type": "weird_payload",
+      "extensions": {}
+    }
+  ],
+  "files": [
+    {
+      "path": "src/星海银行/adapter.ts",
+      "role": "output",
+      "size": 126,
+      "mime": "text/plain"
+    },
+    {
+      "path": "C:\\Users\\[USER_HOME]\\proj\\星海银行\\docs\\notes.md",
+      "role": "input",
+      "sha256": "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+      "size": 88,
+      "mime": "text/markdown"
+    }
+  ],
+  "git": {
+    "base_sha": "1111111111111111111111111111111111111111",
+    "head_sha": "2222222222222222222222222222222222222222",
+    "commits": [
+      {
+        "sha": "2222222222222222222222222222222222222222",
+        "short_sha": "2222222",
+        "time": "2026-12-24T05:50:00Z",
+        "message": "fix: 星海银行 登录回调 [PHONE_1]"
+      }
+    ],
+    "diff_refs": [
+      {
+        "path": "src/星海银行/adapter.ts",
+        "additions": 1,
+        "deletions": 1,
+        "patch": "diff --git a/src/星海银行/adapter.ts b/src/星海银行/adapter.ts\n@@ -1 +1 @@\n-token [PHONE_1]\n+token [PHONE_2]\n"
+      }
+    ]
+  },
+  "extensions": {}
+}

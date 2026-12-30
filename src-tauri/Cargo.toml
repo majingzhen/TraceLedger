@@ -1,0 +1,20 @@
+[package]
+name = "traceledger"
+version = "0.1.1"
+description = "Trajectory Ledger 桌面应用"
+edition = "2021"
+license.workspace = true
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tl-app = { path = "../crates/tl-app" }
+tl-redact = { path = "../crates/tl-redact" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+uuid = { version = "1", features = ["v4"] }

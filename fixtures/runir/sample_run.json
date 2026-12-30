@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "id": "run_ir_sample_001",
+  "harness": "dsh",
+  "adapter_id": "dsh",
+  "adapter_version": "0.1.0",
+  "model": "deepseek-v3.2",
+  "started_at": "2026-12-24T06:02:00Z",
+  "ended_at": "2026-12-24T06:20:04Z",
+  "cwd": "/home/alex/projects/demo",
+  "source": {
+    "path": "/home/alex/.dsh/sessions/sample-001.jsonl",
+    "adapter_version": "0.1.0",
+    "status": "parsed"
+  },
+  "steps": [
+    {
+      "index": 0,
+      "kind": "user",
+      "ts": "2026-12-24T06:02:00Z",
+      "text": "帮我看下 demo 服务的启动脚本为什么报错",
+      "extensions": {}
+    },
+    {
+      "index": 1,
+      "kind": "reasoning",
+      "ts": "2026-12-24T06:02:04Z",
+      "text": "先检查 package.json 与启动脚本",
+      "extensions": {}
+    },
+    {
+      "index": 2,
+      "kind": "tool_call",
+      "ts": "2026-12-24T06:02:05Z",
+      "tool_call_id": "call_001",
+      "tool_name": "bash",
+      "args": {
+        "command": "cat package.json"
+      },
+      "extensions": {}
+    },
+    {
+      "index": 3,
+      "kind": "tool_result",
+      "ts": "2026-12-24T06:02:06Z",
+      "tool_call_id": "call_001",
+      "tool_name": "bash",
+      "result": {
+        "stdout": "{\"name\": \"demo\"}",
+        "exit_code": 0
+      },
+      "is_error": false,
+      "duration_ms": 42,
+      "extensions": {}
+    },
+    {
+      "index": 4,
+      "kind": "assistant",
+      "ts": "2026-12-24T06:02:10Z",
+      "text": "启动脚本缺少 build 步骤，已给出修改建议。",
+      "extensions": {}
+    },
+    {
+      "index": 5,
+      "kind": "unknown",
+      "ts": "2026-12-24T06:02:11Z",
+      "raw_type": "weird_payload",
+      "text": "未识别的原始事件",
+      "extensions": {}
+    }
+  ],
+  "files": [
+    {
+      "path": "package.json",
+      "role": "input",
+      "sha256": "00000000000000000000000000000000000000000000000000000000000000aa",
+      "size": 128,
+      "mime": "application/json"
+    }
+  ],
+  "git": {
+    "base_sha": "1111111111111111111111111111111111111111",
+    "head_sha": "2222222222222222222222222222222222222222",
+    "commits": [
+      {
+        "sha": "2222222222222222222222222222222222222222",
+        "short_sha": "2222222",
+        "time": "2026-12-24T05:58:00Z",
+        "message": "chore: init demo"
+      }
+    ],
+    "diff_refs": [
+      {
+        "path": "package.json",
+        "additions": 3,
+        "deletions": 0,
+        "patch": "diff --git a/package.json b/package.json\n"
+      }
+    ]
+  },
+  "extensions": {}
+}
